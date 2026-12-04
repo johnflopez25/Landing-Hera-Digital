@@ -24,6 +24,12 @@ const MAILERLITE_ENDPOINT =
   "https://assets.mailerlite.com/jsonp/482562/forms/205950032847832692/subscribe";
 
 // ─── Contenido ───────────────────────────────────────────────────────────────
+const BENEFITS = ["Sin editar a mano", "Sin suscripciones caras", "En automático", "Funciona con Claude"];
+
+const FORMATS = ["Reels", "TikTok", "YouTube Shorts", "Subtítulos automáticos", "Reencuadre vertical", "Títulos con gancho", "Clips en lote", "Podcasts", "Clases", "Lives"];
+
+const TOOLS = ["Premiere Pro", "After Effects", "CapCut Pro", "Descript", "Opus Clip", "Editor por clip"];
+
 const PAINS = [
   "Grabas una hora de podcast y terminas publicando dos o tres clips… cuando hay material para cincuenta.",
   "Editar un solo video vertical te toma una hora entre cortar, subtitular y reencuadrar.",
@@ -142,8 +148,10 @@ function AccessForm({ id, cta = "Quiero mi acceso" }: { id?: string; cta?: strin
       <button
         type="submit"
         disabled={isSubmitting}
-        className={`group relative w-full rounded-lg bg-hera-red py-4 px-8 font-sans text-xs md:text-[13px] font-bold uppercase tracking-[0.15em] text-white transition-all overflow-hidden mt-1 shadow-2xl shadow-hera-red/20 ${
-          isSubmitting ? "opacity-50 cursor-not-allowed" : "hover:bg-hera-red-dark"
+        className={`group relative w-full rounded-lg bg-hera-red py-4 px-8 font-sans text-xs md:text-[13px] font-bold uppercase tracking-[0.15em] text-white transition-all overflow-hidden mt-1 ${
+          isSubmitting
+            ? "opacity-50 cursor-not-allowed"
+            : "shadow-[0_0_24px_rgba(225,48,46,0.35)] hover:shadow-[0_0_44px_rgba(225,48,46,0.6)] hover:-translate-y-0.5 duration-300"
         }`}
       >
         <div className="absolute inset-0 flex h-full w-full justify-center [transform:skew(-12deg)_translateX(-100%)] group-hover:duration-1000 group-hover:[transform:skew(-12deg)_translateX(100%)]">
@@ -241,7 +249,7 @@ export default function FabricaDeVideosPage() {
           </span>
           <button
             onClick={scrollToForm}
-            className="font-sans text-[11px] font-bold uppercase tracking-[0.15em] text-hera-white/80 hover:text-hera-white border border-white/15 hover:border-hera-red rounded-full px-4 py-2 transition-colors"
+            className="font-sans text-[11px] font-bold uppercase tracking-[0.15em] text-hera-white/80 hover:text-hera-white border border-hera-red/50 hover:border-hera-red rounded-full px-4 py-2 shadow-[0_0_16px_rgba(225,48,46,0.25)] hover:shadow-[0_0_28px_rgba(225,48,46,0.5)] transition-all duration-300"
           >
             Quiero mi acceso
           </button>
@@ -298,12 +306,36 @@ export default function FabricaDeVideosPage() {
               </p>
               <AccessForm id="acceso" />
             </div>
+
+            <ul className="mt-6 flex flex-wrap gap-2 max-w-md">
+              {BENEFITS.map((b) => (
+                <li
+                  key={b}
+                  className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[12px] font-medium text-hera-white/75"
+                >
+                  <Check className="w-3.5 h-3.5 text-hera-red" strokeWidth={3} />
+                  {b}
+                </li>
+              ))}
+            </ul>
           </motion.div>
 
           {/* Columna visual */}
           <FactoryVisual />
         </div>
       </section>
+
+      {/* ── FRANJA DE FORMATOS ── */}
+      <div className="relative border-t border-white/5 py-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="flex w-max animate-marquee motion-reduce:animate-none">
+          {[...FORMATS, ...FORMATS].map((f, i) => (
+            <span key={i} className="flex items-center gap-6 pr-6 whitespace-nowrap font-serif text-lg md:text-xl font-bold text-hera-white/80">
+              {f}
+              <span className="w-1.5 h-1.5 rounded-full bg-hera-red" aria-hidden="true" />
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* ── CIFRAS ── */}
       <section className="border-y border-white/5 bg-[#0a0a0a] px-4 md:px-6">
@@ -324,7 +356,7 @@ export default function FabricaDeVideosPage() {
       {/* ── PROBLEMA ── */}
       <section className="px-4 md:px-6 py-20 md:py-28">
         <div className="max-w-3xl mx-auto">
-          <p className="eyebrow text-center mb-4">El cuello de botella</p>
+          <p className="eyebrow text-center mb-4">01 · El cuello de botella</p>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-center leading-tight mb-12">
             Tu contenido no tiene un problema de ideas. <span className="text-hera-red italic">Tiene un problema de edición.</span>
           </h2>
@@ -344,7 +376,7 @@ export default function FabricaDeVideosPage() {
       {/* ── CÓMO FUNCIONA ── */}
       <section className="px-4 md:px-6 py-20 md:py-28 bg-[#0a0a0a] border-y border-white/5">
         <div className="max-w-6xl mx-auto">
-          <p className="eyebrow text-center mb-4">Cómo funciona</p>
+          <p className="eyebrow text-center mb-4">02 · Cómo funciona</p>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-center leading-tight mb-14 max-w-3xl mx-auto">
             Un video largo entra. <span className="text-hera-red italic">Una semana de contenido sale.</span>
           </h2>
@@ -365,11 +397,55 @@ export default function FabricaDeVideosPage() {
         </div>
       </section>
 
+      {/* ── HERRAMIENTAS ── */}
+      <section className="relative px-4 md:px-6 py-20 md:py-28 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-full h-[400px] bg-hera-red/10 blur-[140px] rounded-full pointer-events-none" />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <p className="eyebrow mb-4">03 · Herramientas</p>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
+            Deja de pagar por <span className="text-hera-red italic">cada herramienta.</span>
+          </h2>
+          <p className="text-hera-white/60 text-[15px] md:text-[17px] leading-relaxed max-w-2xl mx-auto mb-12">
+            Programas de edición, apps de clips, suscripciones mensuales o un editor por cada video. La fábrica pone a Claude
+            en el centro y reemplaza buena parte de eso.
+          </p>
+
+          <div className="flex flex-col items-center gap-8">
+            <ul className="flex flex-wrap justify-center gap-3 max-w-2xl">
+              {TOOLS.map((t) => (
+                <li
+                  key={t}
+                  className="relative flex items-center gap-2 rounded-full border border-white/10 bg-[#151515] px-4 py-2 text-[13px] md:text-sm text-hera-white/40 line-through decoration-hera-red decoration-2"
+                >
+                  <X className="w-3.5 h-3.5 text-hera-red no-underline" strokeWidth={3} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+
+            <div className="h-10 w-px bg-gradient-to-b from-white/10 to-hera-red" aria-hidden="true" />
+
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-2xl bg-hera-red/20 blur-xl" aria-hidden="true" />
+              <div className="relative flex items-center gap-3 rounded-2xl border border-hera-red/40 bg-[#151515] px-6 py-4 shadow-[0_0_40px_rgba(225,48,46,0.25)]">
+                <div className="w-10 h-10 rounded-xl bg-hera-red/15 border border-hera-red/40 flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-hera-red" />
+                </div>
+                <div className="text-left">
+                  <p className="font-serif text-lg md:text-xl font-bold leading-tight">Claude + tu fábrica</p>
+                  <p className="text-[12px] text-hera-white/50">Un solo flujo, en automático</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── QUÉ VAS A APRENDER ── */}
       <section className="px-4 md:px-6 py-20 md:py-28">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="eyebrow mb-4">Lo que vas a aprender</p>
+            <p className="eyebrow mb-4">04 · Lo que vas a aprender</p>
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
               Tu propia fábrica de edición, <span className="text-hera-red italic">funcionando para ti.</span>
             </h2>
@@ -394,7 +470,7 @@ export default function FabricaDeVideosPage() {
       {/* ── PARA QUIÉN ── */}
       <section className="px-4 md:px-6 py-20 md:py-28 bg-[#0a0a0a] border-y border-white/5">
         <div className="max-w-5xl mx-auto">
-          <p className="eyebrow text-center mb-4">Para quién es</p>
+          <p className="eyebrow text-center mb-4">05 · Para quién es</p>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-center leading-tight mb-12">
             Si ya grabas, <span className="text-hera-red italic">ya tienes la materia prima.</span>
           </h2>
@@ -412,7 +488,7 @@ export default function FabricaDeVideosPage() {
       {/* ── FAQ ── */}
       <section className="px-4 md:px-6 py-20 md:py-28">
         <div className="max-w-3xl mx-auto">
-          <p className="eyebrow text-center mb-4">Preguntas frecuentes</p>
+          <p className="eyebrow text-center mb-4">06 · Preguntas frecuentes</p>
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-center leading-tight mb-12">Antes de que preguntes</h2>
           <div className="flex flex-col divide-y divide-white/5 border-y border-white/5">
             {FAQS.map((f) => (
